@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+  body {
+    @apply m-0 bg-canvas font-sans text-sm text-ink antialiased;
+  }
+  button,
+  input,
+  select,
+  textarea,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-green;
+  }
+  button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  input,
+  select,
+  textarea {
+    @apply w-full rounded border bg-surface px-3 py-2 text-sm;
+  }
+  label {
+    @apply block text-xs font-semibold;
+  }
+  label > input,
+  label > select,
+  label > textarea {
+    @apply mt-2;
+  }
+  summary {
+    @apply cursor-pointer;
+  }
+}
+@layer components {
+  .eyebrow {
+    @apply text-micro font-bold uppercase tracking-widest;
+  }
+  .page-title {
+    @apply font-display text-3xl font-black tracking-tighter sm:text-4xl;
+  }
+  .data-table {
+    @apply w-full whitespace-nowrap text-left text-xs;
+  }
+  .data-table th {
+    @apply border-b py-3 pr-4 text-micro font-semibold uppercase tracking-wider text-muted;
+  }
+  .data-table td {
+    @apply border-b py-4 pr-4;
+  }
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+  .score-scene {
+    animation: score-arrive var(--motion-score) ease-out both;
+  }
+  .basket-ball {
+    animation: basket-drop var(--motion-score) cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+  .score-ball {
+    animation: ball-travel var(--motion-score) cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+  .skeleton {
+    animation: breathe var(--motion-pulse) ease-in-out infinite;
+  }
+}
+@keyframes score-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  12%,
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+@keyframes ball-travel {
+  0% {
+    transform: translate(-70px, 25px) rotate(-120deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    transform: translate(10px, 0) rotate(60deg);
+    opacity: 1;
+  }
+}
+@keyframes basket-drop {
+  0% {
+    transform: translate(-60px, -5px) rotate(-120deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-20px, -18px) rotate(0);
+  }
+  75% {
+    transform: translate(10px, 12px) rotate(45deg);
+  }
+  100% {
+    transform: translate(10px, 40px) rotate(80deg);
+    opacity: 1;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .score-ball,
+  .basket-ball {
+    animation: none;
+  }
+  .score-scene {
+    animation: none;
+  }
+}
